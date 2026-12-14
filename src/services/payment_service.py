@@ -17,5 +17,7 @@ class PaymentService:
 
     def refund(self, booking_id):
         booking = self.store.get_booking(booking_id)
+        if booking.status == BookingStatus.CANCELLED:
+            raise PaymentError("payment aleardy refunded")
         booking.status = BookingStatus.CANCELLED
         return True
